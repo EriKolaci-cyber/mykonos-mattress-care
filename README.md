@@ -55,4 +55,4 @@ Manual test cases are listed in [`docs/TEST_CASES.md`](docs/TEST_CASES.md). They
 
 ## Note
 This is a concept project. Prices and contact details are placeholders; the WhatsApp number and email must be replaced before any real business use.
-This project was created with AI-assisted tools as part of my transition into software testing and QA.
+This project was created with AI-assisted tools.
