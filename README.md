@@ -56,6 +56,26 @@ mykonos-mattress-care/
 ```
 
 ## Architecture and design patterns
+
+Each package is its own class. The abstract plan fixes the steps of a quote and the subclasses fill in the prices:
+
+```mermaid
+classDiagram
+  class PricingPlan {
+    <<abstract>>
+    quote()
+    countUnits()*
+    unitPrice()*
+    describe()*
+    suggest()
+  }
+  PricingPlan <|-- MattressCarePlan
+  PricingPlan <|-- RoomHygienePlan
+  EstimateCalculator --> PricingPlan : selects
+  EstimateCalculator ..> EstimateOrder : validates
+  PricingPlan ..> PriceQuote : creates
+```
+
 - **Domain model:** `EstimateOrder` validates the request and `PriceQuote` represents an immutable calculation result.
 - **Template Method:** abstract `PricingPlan.quote()` defines the calculation workflow. Concrete plans implement unit counting, unit pricing and description.
 - **Strategy-like plan registry:** `EstimateCalculator` selects the registered pricing plan by package key.
