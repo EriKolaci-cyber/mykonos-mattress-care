@@ -23,7 +23,8 @@ class PricingPlan {
       units,
       unitPrice,
       total: units * unitPrice,
-      note: this.describe(units, unitPrice)
+      note: this.describe(units, unitPrice),
+      tip: this.suggest(units, unitPrice)
     });
   }
 
@@ -34,6 +35,9 @@ class PricingPlan {
   unitPrice(_units) {
     throw new Error(`${this.constructor.name} must implement unitPrice().`);
   }
+
+  /** Optional advice shown under the price. */
+  suggest(_units, _unitPrice) { return ""; }
 
   describe(_units, _unitPrice) {
     throw new Error(`${this.constructor.name} must implement describe().`);

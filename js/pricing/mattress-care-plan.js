@@ -15,6 +15,13 @@ class MattressCarePlan extends PricingPlan {
   }
 
   describe(mattresses, unitPrice) {
-    return `${mattresses} στρώματα × €${unitPrice}` + (this.isHotelVolume(mattresses) ? " (Hotel Refresh)" : "");
+    return `${mattresses} ${mattresses === 1 ? "στρώμα" : "στρώματα"} × €${unitPrice}` + (this.isHotelVolume(mattresses) ? " (Hotel Refresh)" : "");
+  }
+
+  /** Just below the hotel volume, the larger order costs less in total: say so. */
+  suggest(mattresses, unitPrice) {
+    const minimum = MattressCarePlan.HOTEL_MIN_MATTRESSES, total = minimum * MattressCarePlan.HOTEL_PRICE_PER_MATTRESS;
+    return !this.isHotelVolume(mattresses) && mattresses * unitPrice > total
+      ? `Με ${minimum} στρώματα το σύνολο πέφτει στα €${total}.` : "";
   }
 }

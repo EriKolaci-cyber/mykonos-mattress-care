@@ -8,5 +8,5 @@ class RoomHygienePlan extends PricingPlan {
 
   unitPrice() { return RoomHygienePlan.PRICE_PER_ROOM; }
 
-  describe(rooms, unitPrice) { return `${rooms} δωμάτια × €${unitPrice}`; }
+  describe(rooms, unitPrice) { return `${rooms} ${rooms === 1 ? "δωμάτιο" : "δωμάτια"} × €${unitPrice}`; }
 }
