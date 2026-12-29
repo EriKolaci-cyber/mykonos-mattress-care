@@ -21,6 +21,8 @@
 | `EstimateCalculator` | Package registry and plan selection |
 | `EstimateForm` | Reads UI controls |
 | `EstimateView` | Renders output and errors |
+| `LinenScene` | Draws the canvas scene; idle when off screen or with reduced motion |
+| `ScrollStory` | Turns the scroll position into progress for the scene, statement and process line |
 | `EstimateApp` | Application composition root |
 
 ## Design choices

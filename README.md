@@ -2,15 +2,24 @@
 
 A responsive one-page website concept for a professional mattress and upholstery cleaning service for hotels and villas in Mykonos.
 
+[![Tests](https://github.com/EriKolaci-cyber/mykonos-mattress-care/actions/workflows/tests.yml/badge.svg)](https://github.com/EriKolaci-cyber/mykonos-mattress-care/actions/workflows/tests.yml)
+
+<p>
+<img src="docs/images/desktop.jpg" alt="Landing page on a desktop screen" width="74%">
+<img src="docs/images/mobile.jpg" alt="Landing page on a phone" width="21.4%">
+</p>
+
 ## Live demo
 https://erikolaci-cyber.github.io/mykonos-mattress-care/
 
 ## Features
+- Opening scene drawn on canvas: a creased sheet that scrolling and the pointer smooth out
 - Services, workflow, pricing packages and FAQ
 - Interactive estimate calculator for rooms, mattresses per room and package
-- Automatic hotel-volume pricing from 20 mattresses
+- Automatic hotel-volume pricing from 20 mattresses, with a hint when a larger order costs less
+- Quote request email filled in with the calculated estimate
 - Input validation with clear feedback
-- Responsive layout, automatic light/dark theme and keyboard focus styles
+- Responsive layout, keyboard focus styles and reduced-motion support
 - No build step or external JavaScript dependencies
 
 ## Tech
@@ -33,10 +42,15 @@ mykonos-mattress-care/
 │   │   └── estimate-calculator.js
 │   └── ui/
 │       ├── estimate-form.js
-│       └── estimate-view.js
+│       ├── estimate-view.js
+│       ├── linen-scene.js         # canvas scene
+│       └── scroll-story.js        # scroll-linked effects
 ├── docs/
+│   ├── images/
 │   ├── ARCHITECTURE.md
 │   └── TEST_CASES.md
+├── tests/                         # test harness, runner and pricing tests
+├── CHANGELOG.md
 ├── LICENSE
 └── README.md
 ```
@@ -51,8 +65,9 @@ mykonos-mattress-care/
 Open `index.html` in a modern browser. Internet access is only needed for the optional Google Font.
 
 ## Testing
-Manual test cases are listed in [`docs/TEST_CASES.md`](docs/TEST_CASES.md). They remain marked **Not run** until verified in a browser.
+- **Automated:** 12 tests cover prices, the hotel volume threshold, invalid input and the wording of quotes. Run them with `node tests/run.mjs` (Node 22, no packages to install) or open `tests/index.html` through a local web server. GitHub Actions runs them on every push.
+- **Manual:** [`docs/TEST_CASES.md`](docs/TEST_CASES.md) lists the browser checks with their latest results, including the ones that have not been run.
 
 ## Note
-This is a concept project. Prices and contact details are placeholders; the WhatsApp number and email must be replaced before any real business use.
+This is a concept project. The business, prices and contact details are placeholders; the email address must be replaced before any real business use.
 This project was created with AI-assisted tools.
