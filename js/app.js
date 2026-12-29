@@ -28,4 +28,14 @@ class EstimateApp {
   }
 }
 
-document.addEventListener("DOMContentLoaded", () => new EstimateApp().start());
+document.addEventListener("DOMContentLoaded", () => {
+  new EstimateApp().start();
+  const scene = new LinenScene(document.getElementById("linen"));
+  new ScrollStory({
+    story: document.getElementById("story"),
+    statement: document.getElementById("statement"),
+    steps: document.getElementById("steps"),
+    onProgress: progress => scene.setProgress(progress)
+  }).start();
+  scene.start();
+});
