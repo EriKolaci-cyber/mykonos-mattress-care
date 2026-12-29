@@ -91,3 +91,6 @@ Open `index.html` in a modern browser. Internet access is only needed for the op
 ## Note
 This is a concept project. The business, prices and contact details are placeholders; the email address must be replaced before any real business use.
 This project was created with AI-assisted tools.
+
+## License
+[MIT](LICENSE)
